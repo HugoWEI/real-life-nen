@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Your full Aura Type report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F5FB;--surface:#fff;--ink:#16142B;--muted:#5E5B77;--line:#E2E0EE;--acc:#3F5EFB;
+ --display:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;--body:"DM Sans",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0F0E1A;--surface:#1A1830;--ink:#F2F0FF;--muted:#A9A6C4;--line:#2E2B4A}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 var(--body)}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+.hero{background:var(--acc);color:#fff;padding:56px 0 44px}
+.hero small{font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.hero h1{font:800 clamp(44px,11vw,84px)/1 var(--display);margin:10px 0 12px}
+.hero p{margin:0;font-size:20px;opacity:.92}
+h2{font:800 30px/1.15 var(--display);margin:44px 0 12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin:12px 0}
+.card h3{margin:0 0 4px;font:700 20px/1.3 var(--body)}
+.card p{margin:0;color:var(--muted)}
+ul{padding-left:22px;margin:8px 0}li{margin:6px 0}
+.tag{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--acc);color:#fff;font-weight:700;font-size:15px;margin:2px 4px 2px 0}
+.ring{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ring div{border-radius:14px;padding:10px;text-align:center;font-weight:700;font-size:15px;color:#fff}
+.ring b{display:block;font:800 22px var(--display)}
+.day{display:grid;grid-template-columns:90px 1fr;gap:12px;border-top:1px solid var(--line);padding:12px 0}
+.day:first-child{border-top:0}
+.day span{font-weight:700;color:var(--acc)}
+footer{color:var(--muted);font-size:15px;padding:40px 0 60px}
+a{color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="hero"><div class="wrap"><small>Your full report</small><h1 id="h"></h1><p id="hl"></p></div></div>
+<main class="wrap" id="main"></main>
+<footer class="wrap">Aura Type is a thought experiment: a playful model for thinking about your strengths, not a psychological test or a diagnosis. · <a href="./">Back to the quiz</a></footer>
+<script>
+const NAMES=['Abstract','Spatial','Pragmatic','Artistic','Dexterity','Inner','Social','Verbal'];
+const COL=['#3F5EFB','#1F9DE6','#0FA894','#E8418D','#EE930A','#8466EE','#E8413F','#C99A00'];
+const HUB=[{n:'Builder',from:[1,2,0,3],sig:'fusing distant fields into an invention'},{n:'Statesman',from:[7,6,0,5],sig:'turning ideas into institutions and movements'},{n:'Commander',from:[4,5,6,3],sig:'leading through presence, in action and in crisis'}];
+const R={
+0:{hl:'You see the skeleton under everything.',
+ core:'Your mind goes straight for the structure: the rule behind the examples, the model behind the mess. You enjoy an idea most when it finally clicks into a clean framework, and you get restless when people argue from anecdotes.',
+ pow:[['Compression','You can boil a messy situation down to a few variables, which makes you fast at learning whole new fields.'],['Spotting the flaw','You notice when an argument does not hold, often before you can say why.'],['Thinking from first principles','Where others copy what worked before, you rebuild the reasoning and find options they missed.']],
+ trap:[['Living in the model','The map is so satisfying that you forget to check it against the territory. Ship something and let reality grade you.'],['Explaining instead of persuading','Being right is not the same as being followed. People need a story before they need a proof.']],
+ jobs:['Research','Quant finance','Software architecture','Strategy','Mathematics','Data science'],
+ drills:[['Week 1','Explain one idea you know well to a 12-year-old in 3 sentences. Rewrite until it lands.'],['Week 2','Build one tiny thing with your hands or in code that has to work in the real world, not just on paper.'],['Week 3','Before each meeting, write down what the other person wants. Compare after.'],['Week 4','Do one physical skill for 15 minutes a day: juggling, drawing a circle freehand, a sport drill.']]},
+1:{hl:'You think in shapes and moving parts.',
+ core:'You hold objects, places and systems in your head as 3D models you can rotate. You understand a machine by picturing it, and you are usually the one who knows which way is north.',
+ pow:[['Mental simulation','You can run a mechanism in your head and see where it will jam.'],['Navigation','New cities, new buildings and new software layouts feel familiar fast.'],['Design sense for function','You see how parts should fit together so the whole works.']],
+ trap:[['Hard to put into words','The picture is clear to you and invisible to everyone else. Sketch it before you explain it.'],['Ignoring the inner game','You can design the perfect plan and then not follow it. Discipline is your far side of the ring.']],
+ jobs:['Engineering','Architecture','Surgery','Game and level design','Robotics','Product design'],
+ drills:[['Week 1','Draw a diagram for every explanation you give this week, however rough.'],['Week 2','Turn one design in your head into a real prototype: cardboard, CAD or code.'],['Week 3','Keep one small habit every day for 7 days and track it on paper.'],['Week 4','Each evening, name one emotion you felt that day and what caused it.']]},
+2:{hl:'You turn ideas into things that exist.',
+ core:'You care about what works. Give you a vague goal and you return with a plan, a workaround and something shipped. You trust results more than theories and you hate meetings that end without a decision.',
+ pow:[['Getting it over the line','You finish. That alone puts you ahead of most people.'],['Resourcefulness','When plans break, you find the good-enough tool and keep moving.'],['Prioritising','You sense quickly which 20% of the work matters.']],
+ trap:[['Steamrolling people','Speed can make people feel unheard. Your opposite type is Social, so other people\'s feelings will not come to you automatically: schedule them in.'],['Good enough forever','Shipping fast can become shipping shallow. Some problems need a deep model first.']],
+ jobs:['Founding a company','Operations','Product management','Consulting','Trading','Project leadership'],
+ drills:[['Week 1','For every decision this week, ask one person how they feel about it before you act.'],['Week 2','Pick one problem you usually patch and spend 2 hours understanding its root cause.'],['Week 3','Learn the basics of a spreadsheet model or simple script that saves you time.'],['Week 4','Make one thing beautiful on purpose: a slide, a page, a meal.']]},
+3:{hl:'You feel what looks, sounds and fits right.',
+ core:'You notice colour, rhythm, texture and style before anything else. You can tell a song is off or a room is wrong in a second, and you shape spaces, outfits and designs so they feel right to other people too.',
+ pow:[['Taste','You can tell good from great, and that is rare and valuable.'],['Composition','You arrange elements so the whole is more than the parts.'],['Making people feel something','Your work reaches people before they think about it.']],
+ trap:[['Waiting for inspiration','Taste without output is just opinion. Make volume first, refine second.'],['Struggling to argue for your choices','Your opposite type is Verbal: learn to say why something works, or others will overrule your instinct.']],
+ jobs:['Design','Music','Fashion','Film and photography','Brand and marketing','Architecture'],
+ drills:[['Week 1','Make one small piece every day, finished, no matter how rough.'],['Week 2','Write 3 sentences explaining why each piece works or fails.'],['Week 3','Copy one master\'s work exactly to learn their technique.'],['Week 4','Ship one piece publicly and ask for feedback from strangers.']]},
+4:{hl:'Your intelligence lives in your hands.',
+ core:'You learn by doing. A new move, tool or recipe clicks once your body has done it a few times. Under pressure your hands stay steady, and you can feel when something is a millimetre off.',
+ pow:[['Fast physical learning','Sports, instruments, tools and cooking come quickly.'],['Precision under pressure','You perform when it counts, without overthinking.'],['Practical fixes','You can repair, build and adjust things others would replace.']],
+ trap:[['Undervaluing what you know','School rewarded abstract thinking, not your kind of intelligence. Your skill is real and rare.'],['Avoiding theory','Your opposite type is Abstract. A little theory makes your practice faster: learn the why behind your best moves.']],
+ jobs:['Surgery and dentistry','Chef','Athlete or coach','Craft and trades','Musician','Pilot'],
+ drills:[['Week 1','Film yourself doing your best skill and write down what you see.'],['Week 2','Learn the theory behind one thing you do by feel.'],['Week 3','Teach one move to a beginner, step by step.'],['Week 4','Add one new tool or technique to your skill set and drill it daily.']]},
+5:{hl:'You are the calm one in the storm.',
+ core:'You know what you feel and you can choose not to act on it. You can keep a routine for months, stay cool when others panic, and wait for the right moment. This is the quietest type and one of the most powerful.',
+ pow:[['Self-control','Impulses pass through you without taking the wheel.'],['Endurance','You keep habits long after others drop them, and compounding does the rest.'],['Clarity under pressure','When things go wrong, you are the one who can still think.']],
+ trap:[['Being invisible','Calm can read as distant. Let people see a bit of what is going on inside.'],['Living in your head','Your opposite type is Spatial: get your plans out of your head and into the world, on paper and in diagrams.']],
+ jobs:['Trading','Medicine and emergency work','Coaching and therapy','Military and security','Long-term research','Elite sport'],
+ drills:[['Week 1','Share one honest feeling a day with someone you trust.'],['Week 2','Turn one inner goal into a visible plan on a wall or whiteboard.'],['Week 3','Take one small risk a day that you would usually wait on.'],['Week 4','Start a 30-day habit and recruit someone to do it with you.']]},
+6:{hl:'You read rooms the way others read books.',
+ core:'You pick up on moods, tension and attraction before anyone says a word. People open up to you and follow your lead. You can turn a group of strangers into a team.',
+ pow:[['Reading people','You see what someone wants, fears and will not say.'],['Charm and persuasion','People like being around you and want to say yes.'],['Group dynamics','You know who needs to talk to whom, and when.']],
+ trap:[['People-pleasing','Sensing everyone\'s needs can make you forget your own. Decide first, then read the room.'],['Talk over execution','Your opposite type is Pragmatic. Pair every promise with a date and a next step.']],
+ jobs:['Sales','Leadership','Negotiation','Politics','Recruiting','Hospitality and events'],
+ drills:[['Week 1','End every conversation with a concrete next step and a date.'],['Week 2','Say no to one request a day that you would normally accept.'],['Week 3','Finish one small project alone, start to end, with no one watching.'],['Week 4','Write down your own goals for the year before asking anyone for advice.']]},
+7:{hl:'Words are your superpower.',
+ core:'You think by talking and writing. You find the right phrase, tell the story people remember and win the argument. Languages, jokes and rhetoric come naturally.',
+ pow:[['Clear writing','Your emails, essays and messages get read and acted on.'],['Storytelling','You turn facts into stories that move people.'],['Learning languages','New words and phrases stick quickly.']],
+ trap:[['Sounding right vs being right','A good sentence can hide a weak idea. Check your claims against data.'],['Neglecting taste and craft','Your opposite type is Artistic: how something looks and feels persuades as much as what it says.']],
+ jobs:['Law','Writing and journalism','Marketing','Teaching','Diplomacy','Content creation'],
+ drills:[['Week 1','Cut every message you send by a third before sending it.'],['Week 2','Back one strong opinion with 3 real numbers.'],['Week 3','Present an idea with an image instead of a paragraph.'],['Week 4','Publish one short piece a day for 7 days.']]}};
+function load(){let d=null;try{d=JSON.parse(localStorage.getItem('auratype'))}catch(e){}
+ const q=new URLSearchParams(location.search).get('t');if(q!==null&&NAMES[+q])d=Object.assign({t:+q},d&&d.t===+q?d:{});
+ return d}
+const d=load(),main=document.getElementById('main');
+if(!d||R[d.t]===undefined){document.getElementById('h').textContent='No result yet';document.getElementById('hl').textContent='Take the quiz first, then come back here.';main.innerHTML='<p style="margin-top:30px"><a href="./#quiz">Take the quiz →</a></p>'}
+else{
+ const t=d.t,x=R[t],nb=[(t+7)%8,(t+1)%8],op=(t+4)%8;
+ document.documentElement.style.setProperty('--acc',COL[t]);
+ document.getElementById('h').textContent=NAMES[t]+' native';
+ document.getElementById('hl').textContent=x.hl;
+ const ceil=k=>{let s=Math.abs(k-t)%8;s=Math.min(s,8-s);return [100,85,70,55,40][s]};
+ let h='<h2>How you think</h2><p>'+x.core+'</p>';
+ if(d.sc)h+='<p style="color:var(--muted)">Your scores: '+NAMES.map((n,k)=>n+' '+d.sc[k]).join(' · ')+(d.aura?' · aura '+d.aura:'')+'</p>';
+ h+='<h2>Your 3 superpowers</h2>'+x.pow.map(p=>'<div class="card"><h3>'+p[0]+'</h3><p>'+p[1]+'</p></div>').join('');
+ h+='<h2>Your 2 traps</h2>'+x.trap.map(p=>'<div class="card"><h3>'+p[0]+'</h3><p>'+p[1]+'</p></div>').join('');
+ h+='<h2>Your ring</h2><p>Your native type can reach 100%. Each step around the ring lowers your ceiling. Here is how far you can take each type.</p><div class="ring">'
+  +NAMES.map((n,k)=>'<div style="background:'+COL[k]+';opacity:'+(k===t?1:.55+ceil(k)/250)+'">'+n+'<b>'+ceil(k)+'%</b></div>').join('')+'</div>';
+ h+='<div class="card" style="margin-top:16px"><h3>Learn next: '+NAMES[nb[0]]+' and '+NAMES[nb[1]]+'</h3><p>Your neighbours transfer almost fully (85%). They are the cheapest skills you can add.</p></div>'
+  +'<div class="card"><h3>Partner with: '+NAMES[op]+'</h3><p>Your opposite type caps at 40% for you. Rather than grinding it, team up with someone who is a '+NAMES[op]+' native.</p></div>';
+ h+='<h2>Where '+NAMES[t]+' natives thrive</h2><p>'+x.jobs.map(j=>'<span class="tag">'+j+'</span>').join('')+'</p>';
+ const hubs=HUB.map((H,k)=>({k,H,in:H.from.includes(t)})).filter(o=>o.in);
+ h+='<h2>Your path to awakening</h2><p>Rare people become Specialists: they flatten their weak spots by mastering a whole side of the ring. As a '+NAMES[t]+' native, your road leads to '
+  +hubs.map(o=>'<b>'+o.H.n+'</b> ('+o.H.sig+'), built from '+o.H.from.map(k=>NAMES[k]).join(', ')).join(' or ')+'.</p>'
+  +(d.lo!==undefined?'<div class="card"><h3>Your current weak spot: '+NAMES[d.lo]+'</h3><p>This is the type that holds back your awakening most. The 30-day plan below targets it and your traps.</p></div>':'');
+ h+='<h2>Your 30-day plan</h2><div class="card">'+x.drills.map(p=>'<div class="day"><span>'+p[0]+'</span><div>'+p[1]+'</div></div>').join('')+'</div>';
+ main.innerHTML=h;
+}
+</script>
+</body>
+</html>

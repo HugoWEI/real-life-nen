@@ -3,7 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Real-life Nen</title>
+<title>Aura Type: which of the 8 types were you born with?</title>
+<meta name="description" content="Everyone is born with one of eight aura types. 32 quick taps to find yours, your weak spot, and which famous people share it.">
+<meta property="og:title" content="Aura Type: which of the 8 were you born with?">
+<meta property="og:description" content="Eight types. One you're born with. 32 taps to find yours.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -158,7 +163,7 @@ footer{padding:40px 0 60px;font-size:15px}
   <div class="rainbow" aria-hidden="true">
     <span style="background:var(--abstract)"></span><span style="background:var(--spatial)"></span><span style="background:var(--pragmatic)"></span><span style="background:var(--artistic)"></span><span style="background:var(--dexterity)"></span><span style="background:var(--inner)"></span><span style="background:var(--social)"></span><span style="background:var(--verbal)"></span>
   </div>
-  <h1>Real-life Nen</h1>
+  <h1>Aura Type</h1>
   <p class="lead">Eight types. One you're born with. Three ways to become a Specialist.</p>
   <a class="cta" href="#quiz">Find your type →</a>
 </header>
@@ -261,7 +266,7 @@ footer{padding:40px 0 60px;font-size:15px}
   <div class="gallery" id="gallery"></div>
 </section>
 
-<footer class="wrap muted">A thought experiment inspired by Hunter × Hunter. Placements are playful estimates, not measurements. · <a href="https://hugowei.github.io/" style="color:inherit">Hugo Wei</a></footer>
+<footer class="wrap muted">Aura Type is a thought experiment. Placements are playful estimates, not measurements. · <a href="https://hugowei.github.io/" style="color:inherit">Hugo Wei</a></footer>
 
 <script>
 const T=[
@@ -442,6 +447,50 @@ function qscore(){
  let lo=0;sc.forEach((x,j)=>{if(x<sc[lo])lo=j});
  return {sc,i,idx,lean,aura,h,awake,lo,meanL};
 }
+/* ---- Monetisation + sharing ---- */
+const PAY_URL='';            // paste your Stripe or Lemon Squeezy payment link here to switch the paid report on
+const SITE='hugowei.github.io/real-life-nen';
+const CARDC=['#3F5EFB','#1F9DE6','#0FA894','#E8418D','#EE930A','#8466EE','#E8413F','#C99A00'],HUBC=['#3A2FB8','#0B7A55','#D9480F'];
+let LAST=null;
+function iconImg(svgInner,vb){return new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);
+ im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+vb+'" style="color:#fff" width="400" height="400">'+svgInner+'</svg>')})}
+async function makeCard(){
+ const R=LAST,W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+ try{await document.fonts.ready}catch(e){}
+ const D='"Bricolage Grotesque","Arial Black",sans-serif',B='"DM Sans",system-ui,sans-serif';
+ const bg=R.awake?HUBC[R.h]:CARDC[R.t];g.fillStyle=bg;g.fillRect(0,0,W,H);
+ g.globalAlpha=.10;g.fillStyle='#fff';g.beginPath();g.arc(W*.85,H*.12,420,0,7);g.fill();g.beginPath();g.arc(W*.1,H*.92,360,0,7);g.fill();g.globalAlpha=1;
+ g.fillStyle='#fff';g.textAlign='left';
+ g.font='700 46px '+B;g.globalAlpha=.85;g.fillText('IN THIS TOWN, I WAS BORN',90,250);g.globalAlpha=1;
+ const name=(R.awake?'Awakened '+HUBS[R.h].n:T[R.t].n).toUpperCase();
+ let fs=R.awake?120:170;g.font='800 '+fs+'px '+D;while(g.measureText(name).width>W-180&&fs>60){fs-=6;g.font='800 '+fs+'px '+D}
+ g.fillText(name,90,250+fs+20);
+ g.font='500 50px '+B;g.globalAlpha=.9;
+ const sub=(R.awake?T[R.t].n+' native · ':'')+(R.lean?'leaning '+R.n:'pure '+T[R.t].n)+' · aura '+R.aura;
+ g.fillText(sub,90,250+fs+100);g.globalAlpha=1;
+ const ic=await iconImg(R.awake?HINFO[R.h].ic:T[R.t].ic,R.awake?'0 0 56 56':'0 0 46 46');
+ if(ic){g.globalAlpha=.95;g.drawImage(ic,W-90-230,250+fs+150,230,230);g.globalAlpha=1}
+ // bars
+ let y=820;g.font='700 40px '+B;g.fillText('My eight types',90,y);y+=50;
+ T.forEach((x,j)=>{const v=R.sc[j];g.globalAlpha=j===R.t?1:.8;g.font=(j===R.t?'700 ':'500 ')+'38px '+B;g.fillText(x.n,90,y+42);
+  g.globalAlpha=.25;g.fillRect(400,y+12,480,34);g.globalAlpha=j===R.t?1:.75;g.fillRect(400,y+12,480*v/100,34);
+  g.globalAlpha=1;g.textAlign='right';g.fillText(v,990,y+42);g.textAlign='left';y+=64});
+ y+=60;g.font='700 40px '+B;g.fillText('Weak spot',90,y);g.fillText('Closest to',460,y);
+ g.font='500 42px '+B;g.fillText(T[R.lo].n,90,y+56);
+ R.near.forEach((s,k)=>g.fillText(s,460,y+56+k*52));
+ g.font='800 64px '+D;g.fillText("What's yours?",90,H-150);g.font='500 42px '+B;g.globalAlpha=.9;g.fillText(SITE,90,H-80);g.globalAlpha=1;
+ return c;
+}
+async function shareCard(){
+ if(!LAST)return;const btn=document.getElementById('qshare');const lab=btn.querySelector('span');lab.textContent='Making your card…';
+ const c=await makeCard();const blob=await new Promise(r=>c.toBlob(r,'image/png'));
+ const fname='my-aura-type.png',txt="In this town I was born "+(LAST.awake?'an Awakened '+HUBS[LAST.h].n:'a'+(/^[AEIOU]/.test(T[LAST.t].n)?'n ':' ')+T[LAST.t].n)+". What's yours? https://"+SITE;
+ try{const f=new File([blob],fname,{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:txt});lab.textContent='Share my type';return}}catch(e){if(e&&e.name==='AbortError'){lab.textContent='Share my type';return}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fname;document.body.appendChild(a);a.click();a.remove();
+ try{await navigator.clipboard.writeText(txt)}catch(e){}
+ lab.textContent='Card saved · caption copied';setTimeout(()=>lab.textContent='Share my type',3500);
+}
 function qresult(){
  const r0=qscore(),rng=Math.max(...r0.sc)-Math.min(...r0.sc),lks=QS.map((q,j)=>q.k==='L'?qa[j]:null).filter(x=>x),same=lks.every(v=>v===lks[0]);
  if(rng<12){
@@ -474,7 +523,11 @@ function qresult(){
  const near=GAL.map(k=>{const q=PR[k];let d=Math.abs(q.i-r.idx)%8;d=Math.min(d,8-d);return {l:q.l,d:d+(q.w!==uw?1.5:0)+Math.abs(q.a-r.aura)/40}}).sort((a,b)=>a.d-b.d).slice(0,3);
  el.innerHTML+='<div class="tiers"><div class="tier"><span>Closest to you</span><b>'+near.map(x=>x.l).join(' · ')+'</b></div></div>'
  +'<div class="rbars">'+T.map((x,j)=>'<span>'+x.n+'</span><div class="bar"><i style="width:'+r.sc[j].toFixed(0)+'%"></i></div><b style="text-align:right">'+Math.round(r.sc[j])+'</b>').join('')+'</div>'
- +'<div class="ractions"><button class="solid" id="qload"><span>See me in the model</span></button><button id="qagain">Retake</button></div>';
+ +'<div class="ractions"><button class="solid" id="qshare"><span>Share my type</span></button>'+(PAY_URL?'<button class="solid" id="qpay"><span>Full report · €4</span></button>':'')+'<button id="qload">See me in the model</button><button id="qagain">Retake</button></div>';
+ LAST={t:r.i,n:nb.n,lean:Math.abs(r.lean)>.08,aura:r.aura,awake:r.awake,h:r.h,lo:r.lo,sc:r.sc.map(Math.round),near:near.map(x=>x.l)};
+ try{localStorage.setItem('auratype',JSON.stringify(LAST))}catch(e){}
+ document.getElementById('qshare').onclick=shareCard;
+ if(PAY_URL)document.getElementById('qpay').onclick=()=>{location.href=PAY_URL};
  document.getElementById('qload').onclick=()=>{load('quiz');sel=r.awake?{k:'h',i:r.h}:{k:'t',i:r.i};showCap();draw();document.getElementById('model').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
  document.getElementById('qagain').onclick=()=>{qa.fill(0);qi=0;el.style.display='none';document.getElementById('qbox').style.display='block';qshow()};
 }
