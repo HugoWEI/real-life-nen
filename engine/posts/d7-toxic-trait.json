@@ -1,0 +1,61 @@
+{
+ "id": "d7-toxic-trait",
+ "caption": "Drop your type and your toxic trait 👇 #aura #personalitytest #personality #auratype #fyp",
+ "slides": [
+  {
+   "kind": "hook",
+   "text": "The toxic trait of each aura type"
+  },
+  {
+   "kind": "type",
+   "type": "Abstract",
+   "text": "Thinks being right is a personality.",
+   "label": "toxic trait"
+  },
+  {
+   "kind": "type",
+   "type": "Spatial",
+   "text": "Can't let you load the dishwasher wrong.",
+   "label": "toxic trait"
+  },
+  {
+   "kind": "type",
+   "type": "Pragmatic",
+   "text": "Treats feelings like a bug to fix.",
+   "label": "toxic trait"
+  },
+  {
+   "kind": "type",
+   "type": "Artistic",
+   "text": "Won't eat at a restaurant with bad lighting.",
+   "label": "toxic trait"
+  },
+  {
+   "kind": "type",
+   "type": "Dexterity",
+   "text": "'I'll just do it myself.' Every time.",
+   "label": "toxic trait"
+  },
+  {
+   "kind": "type",
+   "type": "Inner",
+   "text": "Will never tell you they're upset.",
+   "label": "toxic trait"
+  },
+  {
+   "kind": "type",
+   "type": "Social",
+   "text": "Agrees with everyone. Means it with no one.",
+   "label": "toxic trait"
+  },
+  {
+   "kind": "type",
+   "type": "Verbal",
+   "text": "Has a comeback ready 3 days later.",
+   "label": "toxic trait"
+  },
+  {
+   "kind": "cta"
+  }
+ ]
+}

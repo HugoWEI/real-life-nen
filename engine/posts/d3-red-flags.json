@@ -1,0 +1,61 @@
+{
+ "id": "d3-red-flags",
+ "caption": "Tag someone with the worst red flag 🚩 #aura #personalitytest #personality #auratype #fyp",
+ "slides": [
+  {
+   "kind": "hook",
+   "text": "Red flags of each aura type 🚩"
+  },
+  {
+   "kind": "type",
+   "type": "Abstract",
+   "text": "Says 'technically' before every sentence.",
+   "label": "red flag"
+  },
+  {
+   "kind": "type",
+   "type": "Spatial",
+   "text": "Corrects your directions while you drive.",
+   "label": "red flag"
+  },
+  {
+   "kind": "type",
+   "type": "Pragmatic",
+   "text": "Turns your date into a project plan.",
+   "label": "red flag"
+  },
+  {
+   "kind": "type",
+   "type": "Artistic",
+   "text": "Judged your outfit before saying hi.",
+   "label": "red flag"
+  },
+  {
+   "kind": "type",
+   "type": "Dexterity",
+   "text": "Fixes your stuff without asking.",
+   "label": "red flag"
+  },
+  {
+   "kind": "type",
+   "type": "Inner",
+   "text": "Left on read. For your own good.",
+   "label": "red flag"
+  },
+  {
+   "kind": "type",
+   "type": "Social",
+   "text": "Knows your friends better than you do.",
+   "label": "red flag"
+  },
+  {
+   "kind": "type",
+   "type": "Verbal",
+   "text": "Wins the fight. Loses the relationship.",
+   "label": "red flag"
+  },
+  {
+   "kind": "cta"
+  }
+ ]
+}

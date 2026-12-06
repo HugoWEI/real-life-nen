@@ -1,0 +1,39 @@
+{
+ "id": "d4-opposites",
+ "caption": "In this town your opposite type caps at 40%. Forever. Which pair are you stuck in? #aura #personalitytest #personality #auratype #fyp",
+ "slides": [
+  {
+   "kind": "hook",
+   "text": "In this town, your opposite aura type caps at 40%. Forever.",
+   "sub": "Here's who can never become who."
+  },
+  {
+   "kind": "pair",
+   "a": "Abstract",
+   "b": "Dexterity",
+   "text": "Can derive the physics of parallel parking. Cannot parallel park."
+  },
+  {
+   "kind": "pair",
+   "a": "Spatial",
+   "b": "Inner",
+   "text": "Can design the perfect plan. Cannot follow it for one week."
+  },
+  {
+   "kind": "pair",
+   "a": "Pragmatic",
+   "b": "Social",
+   "text": "Gets everything done. Nobody wants to do it with them."
+  },
+  {
+   "kind": "pair",
+   "a": "Artistic",
+   "b": "Verbal",
+   "text": "Knows it looks amazing. Cannot explain why."
+  },
+  {
+   "kind": "cta",
+   "text": "Find out which side you're on."
+  }
+ ]
+}

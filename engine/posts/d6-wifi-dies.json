@@ -1,0 +1,61 @@
+{
+ "id": "d6-wifi-dies",
+ "caption": "Which one are you when the wifi dies? 📶 #aura #personalitytest #personality #auratype #fyp",
+ "slides": [
+  {
+   "kind": "hook",
+   "text": "When the wifi dies, each aura type…"
+  },
+  {
+   "kind": "type",
+   "type": "Abstract",
+   "text": "Starts explaining how routers work.",
+   "label": "when the wifi dies"
+  },
+  {
+   "kind": "type",
+   "type": "Spatial",
+   "text": "Already found the best signal spot.",
+   "label": "when the wifi dies"
+  },
+  {
+   "kind": "type",
+   "type": "Pragmatic",
+   "text": "Hotspot on in 4 seconds.",
+   "label": "when the wifi dies"
+  },
+  {
+   "kind": "type",
+   "type": "Artistic",
+   "text": "Finally picks up the guitar.",
+   "label": "when the wifi dies"
+  },
+  {
+   "kind": "type",
+   "type": "Dexterity",
+   "text": "Opens the router. Fixes it. Somehow.",
+   "label": "when the wifi dies"
+  },
+  {
+   "kind": "type",
+   "type": "Inner",
+   "text": "Didn't notice. Was meditating.",
+   "label": "when the wifi dies"
+  },
+  {
+   "kind": "type",
+   "type": "Social",
+   "text": "Goes to the neighbours. Comes back with friends.",
+   "label": "when the wifi dies"
+  },
+  {
+   "kind": "type",
+   "type": "Verbal",
+   "text": "Writes a strongly worded email to the provider.",
+   "label": "when the wifi dies"
+  },
+  {
+   "kind": "cta"
+  }
+ ]
+}

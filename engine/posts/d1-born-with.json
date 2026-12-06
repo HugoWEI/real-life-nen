@@ -1,0 +1,62 @@
+{
+ "id": "d1-born-with",
+ "caption": "Which one were you born with? Comment your type 👇 #aura #personalitytest #personality #auratype #fyp",
+ "slides": [
+  {
+   "kind": "hook",
+   "text": "Everyone is born with 1 of 8 aura types.",
+   "sub": "You can train the others. Your native one is the only one that goes to 100%."
+  },
+  {
+   "kind": "type",
+   "type": "Abstract",
+   "text": "You understand the theory before the example.",
+   "label": "you're this if"
+  },
+  {
+   "kind": "type",
+   "type": "Spatial",
+   "text": "You never get lost. Ever.",
+   "label": "you're this if"
+  },
+  {
+   "kind": "type",
+   "type": "Pragmatic",
+   "text": "You finish things. Everyone else just starts them.",
+   "label": "you're this if"
+  },
+  {
+   "kind": "type",
+   "type": "Artistic",
+   "text": "You know a room is wrong the second you walk in.",
+   "label": "you're this if"
+  },
+  {
+   "kind": "type",
+   "type": "Dexterity",
+   "text": "Your hands learn faster than your brain.",
+   "label": "you're this if"
+  },
+  {
+   "kind": "type",
+   "type": "Inner",
+   "text": "Everyone panics. You get calmer.",
+   "label": "you're this if"
+  },
+  {
+   "kind": "type",
+   "type": "Social",
+   "text": "You read the room before anyone speaks.",
+   "label": "you're this if"
+  },
+  {
+   "kind": "type",
+   "type": "Verbal",
+   "text": "You win arguments you should have lost.",
+   "label": "you're this if"
+  },
+  {
+   "kind": "cta"
+  }
+ ]
+}
