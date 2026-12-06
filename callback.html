@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Aura Type – TikTok connection</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#16142B;color:#fff;font:18px/1.5 system-ui,sans-serif;padding:24px}
+main{max-width:560px}
+code{display:block;word-break:break-all;background:#2E2B4A;padding:14px;border-radius:12px;margin:12px 0;font-size:15px}
+button{font:inherit;font-weight:700;padding:10px 20px;border-radius:999px;border:0;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<h1>TikTok connection</h1>
+<div id="out"></div>
+</main>
+<script>
+const q=new URLSearchParams(location.search),out=document.getElementById('out');
+if(q.get('code')){
+  out.innerHTML='<p>Copy this code and paste it into the setup script:</p><code id="c"></code><button id="b">Copy code</button>';
+  document.getElementById('c').textContent=q.get('code');
+  document.getElementById('b').onclick=async()=>{try{await navigator.clipboard.writeText(q.get('code'));document.getElementById('b').textContent='Copied'}catch(e){}};
+}else{
+  out.textContent=q.get('error_description')||q.get('error')||'No code received. Start again from the setup script.';
+}
+</script>
+</body>
+</html>

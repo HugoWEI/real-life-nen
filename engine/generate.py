@@ -1,7 +1,9 @@
 """Aura Type content engine: turns post specs (JSON) into ready-to-post TikTok carousels.
 
-Usage:  python3 engine/generate.py [post_id ...]      (no args = every post in engine/posts/)
+Usage:  python3 engine/generate.py [--media] [post_id ...]   (no ids = every post in engine/posts/)
 Output: engine/out/<post_id>/01.png ... NN.png + caption.txt
+        with --media, also media/<post_id>/01.jpg ... at the repo root, which GitHub Pages
+        serves publicly so TikTok's API can pull the images (photo posts take JPEG/WebP).
 
 A post spec is a JSON file with "id", "caption" and "slides". Each slide has a "kind":
   hook  {text, sub?}                  dark slide with the hook, shown first
@@ -105,8 +107,9 @@ def page(slide, idx, total):
     return f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{CSS}body{{background:{bg}}}</style></head><body>{inner}</body></html>'
 
 
-async def render(posts):
+async def render(posts, media=False):
     out_root = ROOT / "out"
+    media_root = ROOT.parent / "media"
     async with async_playwright() as p:
         b = await p.chromium.launch()
         pg = await b.new_page(viewport={"width": W, "height": H})
@@ -125,13 +128,23 @@ async def render(posts):
                   while(document.body.scrollHeight>document.body.clientHeight+1&&fs>40){fs-=4;el.style.fontSize=fs+'px'}}}""")
                 await pg.screenshot(path=str(d / f"{i:02d}.png"))
             (d / "caption.txt").write_text(post["caption"] + "\n", encoding="utf-8")
+            if media:
+                from PIL import Image
+                m = media_root / post["id"]
+                m.mkdir(parents=True, exist_ok=True)
+                for old in m.glob("*.jpg"):
+                    old.unlink()
+                for png in sorted(d.glob("*.png")):
+                    Image.open(png).convert("RGB").save(m / (png.stem + ".jpg"), quality=90)
             print(f"{post['id']}: {n} slides")
         await b.close()
 
 
 def main():
     files = sorted((ROOT / "posts").glob("*.json"))
-    want = set(sys.argv[1:])
+    args = sys.argv[1:]
+    media = "--media" in args
+    want = {a for a in args if not a.startswith("--")}
     posts = [json.loads(f.read_text(encoding="utf-8")) for f in files]
     posts = [p for p in posts if not want or p["id"] in want]
     if not posts:
@@ -141,7 +154,7 @@ def main():
             for key in ("type", "a", "b"):
                 if key in s and s[key] not in COL:
                     raise SystemExit(f"{p['id']}: unknown type {s[key]!r}")
-    asyncio.run(render(posts))
+    asyncio.run(render(posts, media))
 
 
 if __name__ == "__main__":

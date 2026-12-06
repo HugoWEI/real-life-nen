@@ -1,0 +1,38 @@
+name: Daily TikTok post
+
+on:
+  schedule:
+    - cron: "7 17 * * *"   # every day at 17:07 UTC (18:07 in Paris in winter)
+  workflow_dispatch: {}     # "Run workflow" button for a manual post or a test
+
+permissions:
+  contents: write           # to record what was posted in engine/state.json
+
+concurrency:
+  group: daily-post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Publish the next carousel
+        env:
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+          TIKTOK_PRIVACY: ${{ vars.TIKTOK_PRIVACY || 'SELF_ONLY' }}
+        run: python3 engine/daily.py
+      - name: Record what was posted
+        run: |
+          if ! git diff --quiet -- engine/state.json; then
+            git config user.name "aura-engine"
+            git config user.email "aura-engine@users.noreply.github.com"
+            git add engine/state.json
+            git commit -m "Posted to TikTok: $(python3 -c "import json;print(json.load(open('engine/state.json'))['posted'][-1]['id'])")"
+            git push
+          fi
